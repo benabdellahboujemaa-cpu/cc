@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candy Crush Free Lives & Boosters Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4fa3;
+    --purple: #9b2fdc;
+    --yellow: #ffd93d;
+    --orange: #ff8c42;
+    --teal: #00d4aa;
+    --dark: #1a0533;
+    --card-bg: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 0 0 60px;
+    text-align: center;
+  }
+
+  /* animated candy background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(155,47,220,0.55) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(255,79,163,0.35) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 50% at 10% 80%,  rgba(0,212,170,0.2)  0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* floating candy orbs */
+  .orbs { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0.55;
+    animation: floatOrb linear infinite;
+  }
+  .orb:nth-child(1)  { width:18px; height:18px; background:var(--pink);   top:12%; left:8%;   animation-duration:7s;  animation-delay:0s; }
+  .orb:nth-child(2)  { width:12px; height:12px; background:var(--yellow);  top:25%; left:88%;  animation-duration:9s;  animation-delay:1s; }
+  .orb:nth-child(3)  { width:22px; height:22px; background:var(--teal);    top:55%; left:5%;   animation-duration:11s; animation-delay:2s; }
+  .orb:nth-child(4)  { width:14px; height:14px; background:var(--orange);  top:70%; left:92%;  animation-duration:8s;  animation-delay:0.5s;}
+  .orb:nth-child(5)  { width:10px; height:10px; background:var(--purple);  top:40%; left:75%;  animation-duration:6s;  animation-delay:3s; }
+  .orb:nth-child(6)  { width:16px; height:16px; background:var(--pink);    top:80%; left:20%;  animation-duration:10s; animation-delay:1.5s;}
+
+  @keyframes floatOrb {
+    0%   { transform: translateY(0)   rotate(0deg);   opacity:.55; }
+    50%  { transform: translateY(-28px) rotate(180deg); opacity:.8;  }
+    100% { transform: translateY(0)   rotate(360deg); opacity:.55; }
+  }
+
+  /* top ribbon */
+  .ribbon {
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange), var(--yellow));
+    background-size: 300% 100%;
+    animation: shimmer 4s linear infinite;
+    height: 5px;
+    width: 100%;
+  }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:300%} }
+
+  /* candy stripe decoration */
+  .stripe-bar {
+    height: 22px;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.08) 0px,
+      rgba(255,255,255,0.08) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    padding: 48px 20px 0;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,217,61,0.18);
+    border: 1px solid rgba(255,217,61,0.4);
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+
+  h1 span.pink  { color: var(--pink); }
+  h1 span.yellow{ color: var(--yellow); }
+  h1 span.teal  { color: var(--teal); }
+
+  .subtitle {
+    font-size: clamp(1rem, 3vw, 1.18rem);
+    color: rgba(255,255,255,0.78);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    font-weight: 600;
+  }
+
+  /* candy emoji row */
+  .candy-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    font-size: 28px;
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+  }
+
+  /* ── WHAT YOU GET ── */
+  .section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+
+  .section-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    text-align: center;
+    margin-bottom: 32px;
+    color: #fff;
+  }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  @media(max-width:480px){ .perks-grid{ grid-template-columns:1fr; } }
+
+  .perk-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform .2s, border-color .2s;
+    backdrop-filter: blur(8px);
+  }
+  .perk-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,79,163,0.4);
+  }
+
+  .perk-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .perk-text h3 {
+    font-size: .98rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .steps-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 28px;
+    margin-bottom: 48px;
+    backdrop-filter: blur(8px);
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 8px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .step-num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+  .step:nth-child(1) .step-num { background: linear-gradient(135deg,var(--pink),var(--purple)); }
+  .step:nth-child(2) .step-num { background: linear-gradient(135deg,var(--orange),var(--yellow)); color:#1a0533; }
+  .step:nth-child(3) .step-num { background: linear-gradient(135deg,var(--teal),var(--purple)); }
+
+  .step-info h4 { font-size:.95rem; font-weight:800; margin-bottom:2px; }
+  .step-info p  { font-size:.82rem; color:rgba(255,255,255,.6); font-weight:600; }
+
+  /* ── SOCIAL PROOF ── */
+  .proof-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .proof-stat {
+    text-align: center;
+  }
+  .proof-stat .num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--yellow);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .proof-stat .lbl {
+    font-size: .78rem;
+    color: rgba(255,255,255,.55);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+  }
+
+  /* ── CTA ── */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(155,47,220,0.3), rgba(255,79,163,0.2));
+    border: 1px solid rgba(255,79,163,0.35);
+    border-radius: 28px;
+    padding: 44px 28px;
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 6px,
+      transparent 6px, transparent 12px
+    );
+    pointer-events:none;
+  }
+
+  .cta-box h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+    margin-bottom: 10px;
+    position: relative; z-index:1;
+  }
+
+  .cta-box p {
+    font-size: .92rem;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 28px;
+    font-weight: 600;
+    position: relative; z-index:1;
+  }
+
+  /* progress bar */
+  .progress-wrap {
+    max-width: 380px;
+    margin: 0 auto 28px;
+    position: relative; z-index:1;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: .78rem;
+    font-weight: 800;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .progress-bar-bg {
+    height: 10px;
+    background: rgba(255,255,255,.12);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 90%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--teal), var(--yellow));
+    animation: pulse-bar 2s ease-in-out infinite;
+  }
+  @keyframes pulse-bar {
+    0%,100%{opacity:1} 50%{opacity:.75}
+  }
+
+  /* big CTA button */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    padding: 18px 42px;
+    border-radius: 99px;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(255,79,163,.45), 0 2px 8px rgba(0,0,0,.3);
+    transition: transform .15s, box-shadow .15s;
+    position: relative; z-index:1;
+    letter-spacing: 0.5px;
+  }
+  .btn-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(255,79,163,.6), 0 4px 12px rgba(0,0,0,.3);
+  }
+  .btn-cta:active { transform: scale(0.98); }
+
+  .btn-sub {
+    margin-top: 14px;
+    font-size: .78rem;
+    color: rgba(255,255,255,.45);
+    font-weight: 700;
+    position: relative; z-index:1;
+  }
+
+  /* trust icons */
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .78rem;
+    color: rgba(255,255,255,.5);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .trust-item span.icon { font-size: 1rem; }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    font-size: .75rem;
+    color: rgba(255,255,255,.25);
+    font-weight: 600;
+  }
+
+  /* timer */
+  .timer-bar {
+    background: rgba(255,217,61,0.1);
+    border: 1px solid rgba(255,217,61,0.3);
+    border-radius: 12px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .85rem;
+    font-weight: 800;
+    color: var(--yellow);
+    margin-bottom: 28px;
+  }
+  #countdown { font-family:'Fredoka One',cursive; font-size:1rem; }
+
+</style>
+</head>
+<body>
+
+<div class="ribbon"></div>
+<div class="stripe-bar"></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="orbs">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="badge">🍬 Exclusive Player Guide</div>
+
+    <h1>
+      Get <span class="pink">Unlimited Lives</span> &<br>
+      <span class="yellow">Free Boosters</span> on<br>
+      <span class="teal">Candy Crush Saga</span>
+    </h1>
+
+    <p class="subtitle">
+      The secret tricks 99% of players don't know — real methods that actually work, no downloads, no hacks.
+    </p>
+
+    <div class="candy-row">🍭 🍬 💎 🍫 🍡 🎯</div>
+  </div>
+</section>
+
+<!-- ── WHAT'S INSIDE ── -->
+<div class="section" style="margin-top: -10px;">
+
+  <p class="section-label">What you unlock</p>
+  <h2 class="section-title">Everything Inside Your Free Guide</h2>
+
+  <div class="perks-grid">
+    <div class="perk-card">
+      <div class="perk-icon">❤️</div>
+      <div class="perk-text"><h3>Unlimited Lives Trick</h3></div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">🏆</div>
+      <div class="perk-text"><h3>Free Gold Bars Guide</h3></div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">💣</div>
+      <div class="perk-text"><h3>Free Boosters Calendar</h3></div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">🎯</div>
+      <div class="perk-text"><h3>Hard Level Walkthroughs</h3></div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">👥</div>
+      <div class="perk-text"><h3>Free Lives Facebook Groups</h3></div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-icon">⭐</div>
+      <div class="perk-text"><h3>Daily Rewards Checklist</h3></div>
+    </div>
+  </div>
+
+  <!-- CTA BOX -->
+  <div class="cta-box">
+    <div class="timer-bar">
+      ⏳ Offer expires in: <span id="countdown">14:59</span>
+    </div>
+    <h2>🍬 Ready to Never Run Out of Lives Again?</h2>
+    <p>Join 47,000+ Candy Crush players who already unlocked the guide — completely free.</p>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Guide unlocking…</span>
+        <span>One step away!</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill"></div>
+      </div>
+    </div>
+    <a href="https://authenticateapp.online/cl/i/veenv9" class="btn-cta" target="_blank" rel="noopener">
+      🎁 Unlock My Free Guide
+    </a>
+    <p class="btn-sub">✅ Free • No Credit Card • Instant Access</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <p class="section-label">3 simple steps</p>
+  <h2 class="section-title">How to Get Your Guide</h2>
+
+  <div class="steps-wrap">
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <h4>Click the button below</h4>
+          <p>Tap "Unlock My Free Guide" to get started instantly</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <h4>Complete one quick free offer</h4>
+          <p>Takes under 60 seconds — no payment required</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <h4>Instant access to your full guide</h4>
+          <p>All tricks, tips, and secrets unlocked immediately</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="proof-row">
+    <div class="proof-stat">
+      <span class="num">47K+</span>
+      <span class="lbl">Players Helped</span>
+    </div>
+    <div class="proof-stat">
+      <span class="num">100%</span>
+      <span class="lbl">Free to Access</span>
+    </div>
+    <div class="proof-stat">
+      <span class="num">4.9★</span>
+      <span class="lbl">Player Rating</span>
+    </div>
+    <div class="proof-stat">
+      <span class="num">&lt;60s</span>
+      <span class="lbl">To Unlock</span>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust-row">
+    <div class="trust-item"><span class="icon">🔒</span> 100% Safe</div>
+    <div class="trust-item"><span class="icon">✅</span> No Downloads</div>
+    <div class="trust-item"><span class="icon">🚫</span> No Hacks or Cheats</div>
+    <div class="trust-item"><span class="icon">📱</span> Works on All Devices</div>
+  </div>
+
+</div>
+
+<footer>
+  This site is not affiliated with King or Candy Crush Saga. &nbsp;|&nbsp;
+  For entertainment and informational purposes only.
+</footer>
+
+<script>
+  // countdown timer
+  let total = 14 * 60 + 59;
+  const el = document.getElementById('countdown');
+  setInterval(() => {
+    if (total <= 0) { total = 14 * 60 + 59; return; }
+    total--;
+    const m = String(Math.floor(total / 60)).padStart(2,'0');
+    const s = String(total % 60).padStart(2,'0');
+    el.textContent = m + ':' + s;
+  }, 1000);
+</script>
+
+</body>
+</html>
